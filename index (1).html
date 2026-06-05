@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Megan Osakwe — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'DM Sans', sans-serif; background: #f5f4f0; color: #111; min-height: 100vh; }
+.portfolio { max-width: 720px; margin: 0 auto; padding: 4rem 2rem 5rem; }
+.hero { margin-bottom: 4rem; }
+.hero-eyebrow { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #888; margin-bottom: 0.75rem; }
+.hero-name { font-family: 'DM Serif Display', serif; font-size: 56px; line-height: 1.05; margin-bottom: 1rem; color: #111; }
+.hero-name em { font-style: italic; color: #D4537E; }
+.hero-bio { font-size: 17px; line-height: 1.7; color: #555; max-width: 540px; margin-bottom: 1.75rem; }
+.hero-links { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-link { font-size: 13px; font-weight: 500; color: #111; text-decoration: none; padding: 7px 16px; border: 1px solid #ddd; border-radius: 8px; background: white; display: flex; align-items: center; gap: 6px; transition: background 0.15s; }
+.hero-link:hover { background: #f0f0ee; }
+.section-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #aaa; margin-bottom: 1.25rem; font-weight: 500; }
+.projects { margin-bottom: 3.5rem; }
+.project-card { background: white; border: 1px solid #e8e8e8; border-radius: 14px; padding: 1.75rem; margin-bottom: 1.25rem; position: relative; overflow: hidden; }
+.project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.project-card.checkup::before { background: linear-gradient(90deg, #D4537E, #ED93B1); }
+.project-card.talio::before { background: linear-gradient(90deg, #1D9E75, #5DCAA5); }
+.project-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.75rem; gap: 12px; }
+.project-title { font-family: 'DM Serif Display', serif; font-size: 26px; line-height: 1.2; color: #111; }
+.project-tag { font-size: 11px; font-weight: 500; padding: 4px 11px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; }
+.tag-pink { background: #FBEAF0; color: #993556; }
+.tag-teal { background: #E1F5EE; color: #0F6E56; }
+.project-desc { font-size: 14px; line-height: 1.75; color: #666; margin-bottom: 1.25rem; }
+.feature-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 1.25rem; }
+.feature-item { font-size: 12px; color: #666; background: #f8f8f6; border-radius: 8px; padding: 8px 10px; }
+.project-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.25rem; }
+.stack-pill { font-size: 12px; padding: 3px 11px; border: 1px solid #eee; border-radius: 20px; color: #777; background: #fafaf8; }
+.project-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.project-link { font-size: 13px; font-weight: 500; text-decoration: none; padding: 8px 18px; border-radius: 8px; display: flex; align-items: center; gap: 6px; transition: opacity 0.15s; }
+.project-link:hover { opacity: 0.85; }
+.project-link.pink { background: #D4537E; color: white; }
+.project-link.teal { background: #1D9E75; color: white; }
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 3.5rem; }
+.skill-group { background: white; border: 1px solid #e8e8e8; border-radius: 14px; padding: 1.1rem 1.25rem; }
+.skill-group-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #aaa; margin-bottom: 0.6rem; font-weight: 500; }
+.skill-list { font-size: 13px; line-height: 1.9; color: #666; }
+.contact-bar { background: white; border: 1px solid #e8e8e8; border-radius: 14px; padding: 1.75rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.contact-text p:first-child { font-family: 'DM Serif Display', serif; font-size: 22px; margin-bottom: 0.25rem; color: #111; }
+.contact-text p:last-child { font-size: 13px; color: #888; }
+.contact-btn { font-size: 13px; font-weight: 500; text-decoration: none; padding: 10px 22px; border-radius: 8px; background: #111; color: white; }
+.talio-preview { border: 1px solid #eee; border-radius: 10px; overflow: hidden; margin-bottom: 1.25rem; background: #f8f8f6; }
+.talio-preview-header { padding: 8px 12px; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #eee; background: white; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.talio-screens { display: flex; gap: 10px; padding: 12px; overflow-x: auto; }
+.talio-screen { flex-shrink: 0; width: 150px; background: white; border-radius: 6px; border: 1px solid #eee; overflow: hidden; }
+.talio-screen-label { font-size: 10px; color: #aaa; padding: 5px 8px; border-bottom: 1px solid #eee; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
+.talio-screen-body { padding: 8px; }
+.t-row { height: 7px; border-radius: 3px; margin-bottom: 5px; background: #e5e7eb; }
+.t-row.dark { background: #d1d5db; }
+.t-row.accent { background: #6ee7b7; }
+.t-row.short { width: 60%; }
+.t-row.med { width: 80%; }
+.t-stat { display: flex; gap: 5px; margin-bottom: 8px; }
+.t-stat-box { flex: 1; height: 30px; border-radius: 4px; background: #f3f4f6; border: 1px solid #e5e7eb; }
+.t-badge { display: inline-block; width: 36px; height: 7px; border-radius: 3px; background: #d1fae5; margin-bottom: 5px; }
+.t-badge.red { background: #fee2e2; }
+.t-badge.yellow { background: #fef3c7; }
+@media (max-width: 600px) {
+  .hero-name { font-size: 40px; }
+  .portfolio { padding: 2.5rem 1.25rem 4rem; }
+}
+</style>
+</head>
+<body>
+<div class="portfolio">
+
+  <div class="hero">
+    <p class="hero-eyebrow">Design &amp; Product Portfolio</p>
+    <h1 class="hero-name">Megan<br><em>Osakwe</em></h1>
+    <p class="hero-bio">CS student at University of Houston building products at the intersection of healthcare and technology. I design and ship full-stack applications that make complex systems feel simple.</p>
+    <div class="hero-links">
+      <a href="https://www.linkedin.com/in/meganosakwe/" class="hero-link" target="_blank">LinkedIn</a>
+      <a href="mailto:osakwe.megan@gmail.com" class="hero-link">osakwe.megan@gmail.com</a>
+    </div>
+  </div>
+
+  <div class="projects">
+    <p class="section-label">Featured projects</p>
+
+    <div class="project-card checkup">
+      <div class="project-header">
+        <h2 class="project-title">CheckUp</h2>
+        <span class="project-tag tag-pink">Patient-facing &middot; Mobile UX</span>
+      </div>
+      <p class="project-desc">A patient-facing app connecting users with insurance-covered care. Designed end-to-end in Figma — covering sign-up, appointment history, wallet with insurance cards and QR codes, provider search, missing payments, and settings. Shipped as a full-stack web app with React and Node.js.</p>
+      <div class="feature-row">
+        <div class="feature-item">Wallet &amp; insurance</div>
+        <div class="feature-item">Appointments</div>
+        <div class="feature-item">Provider search</div>
+        <div class="feature-item">Missing payments</div>
+      </div>
+      <div class="project-stack">
+        <span class="stack-pill">Figma</span>
+        <span class="stack-pill">React.js</span>
+        <span class="stack-pill">Node.js</span>
+        <span class="stack-pill">Authentication</span>
+        <span class="stack-pill">API integration</span>
+        <span class="stack-pill">Responsive design</span>
+      </div>
+      <div class="project-links">
+        <a href="https://www.figma.com/proto/eXK3nRhpln0XJNxOozBOtt/The-CheckUp?node-id=0-1&t=QLtgnsc0hsxTWFcU-1" class="project-link pink" target="_blank">View Figma prototype</a>
+      </div>
+    </div>
+
+    <div class="project-card talio">
+      <div class="project-header">
+        <h2 class="project-title">Talio</h2>
+        <span class="project-tag tag-teal">Practice management &middot; Dashboard</span>
+      </div>
+      <p class="project-desc">A full practice management platform for small medical offices. Includes a live dashboard with alerts, patient records with insurance and billing history, appointment scheduling, and a multi-step data import flow with CSV field mapping — all built as a working interactive prototype.</p>
+      <div class="talio-preview">
+        <div class="talio-preview-header">
+          <span class="dot" style="background:#ff5f57"></span>
+          <span class="dot" style="background:#febc2e"></span>
+          <span class="dot" style="background:#28c840"></span>
+          <span style="font-size:11px;color:#aaa;margin-left:4px;">Talio — Practice Management</span>
+        </div>
+        <div class="talio-screens">
+          <div class="talio-screen">
+            <div class="talio-screen-label">Dashboard</div>
+            <div class="talio-screen-body">
+              <div class="t-stat"><div class="t-stat-box"></div><div class="t-stat-box"></div><div class="t-stat-box"></div></div>
+              <div class="t-badge red"></div>
+              <div class="t-row med dark"></div>
+              <div class="t-row short"></div>
+              <div class="t-badge yellow"></div>
+              <div class="t-row med dark"></div>
+              <div class="t-row short"></div>
+            </div>
+          </div>
+          <div class="talio-screen">
+            <div class="talio-screen-label">Patients</div>
+            <div class="talio-screen-body">
+              <div class="t-row dark med"></div>
+              <div class="t-row short"></div>
+              <div style="height:1px;background:#e5e7eb;margin:6px 0"></div>
+              <div class="t-row dark"></div>
+              <div class="t-row short"></div>
+              <div style="height:1px;background:#e5e7eb;margin:6px 0"></div>
+              <div class="t-row dark"></div>
+              <div class="t-row short"></div>
+            </div>
+          </div>
+          <div class="talio-screen">
+            <div class="talio-screen-label">Scheduling</div>
+            <div class="talio-screen-body">
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-bottom:6px">
+                <div style="height:18px;border-radius:2px;background:#e5e7eb"></div>
+                <div style="height:18px;border-radius:2px;background:#6ee7b7"></div>
+                <div style="height:18px;border-radius:2px;background:#e5e7eb"></div>
+                <div style="height:18px;border-radius:2px;background:#e5e7eb"></div>
+                <div style="height:18px;border-radius:2px;background:#e5e7eb"></div>
+                <div style="height:18px;border-radius:2px;background:#6ee7b7"></div>
+              </div>
+              <div class="t-row short accent"></div>
+              <div class="t-row med"></div>
+            </div>
+          </div>
+          <div class="talio-screen">
+            <div class="talio-screen-label">Data import</div>
+            <div class="talio-screen-body">
+              <div style="display:flex;gap:4px;margin-bottom:6px;align-items:center">
+                <div style="width:14px;height:14px;border-radius:50%;background:#111;font-size:8px;color:white;display:flex;align-items:center;justify-content:center">1</div>
+                <div style="flex:1;height:1px;background:#e5e7eb"></div>
+                <div style="width:14px;height:14px;border-radius:50%;background:#e5e7eb;font-size:8px;color:#6b7280;display:flex;align-items:center;justify-content:center">2</div>
+                <div style="flex:1;height:1px;background:#e5e7eb"></div>
+                <div style="width:14px;height:14px;border-radius:50%;background:#e5e7eb;font-size:8px;color:#6b7280;display:flex;align-items:center;justify-content:center">3</div>
+              </div>
+              <div class="t-row med dark"></div>
+              <div class="t-row short"></div>
+              <div style="height:20px;border-radius:3px;background:#f3f4f6;border:1px dashed #d1d5db;margin-top:4px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="project-stack">
+        <span class="stack-pill">React</span>
+        <span class="stack-pill">Interactive prototype</span>
+        <span class="stack-pill">Dashboard design</span>
+        <span class="stack-pill">Healthcare workflow</span>
+        <span class="stack-pill">Data import UX</span>
+      </div>
+      <div class="project-links">
+        <a href="https://megamind-28.github.io/talio-demo" class="project-link teal" target="_blank">View live demo</a>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-bottom: 3.5rem;">
+    <p class="section-label">Skills</p>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <p class="skill-group-title">Design</p>
+        <p class="skill-list">Figma<br>UX/UI Design<br>Prototyping<br>Design systems</p>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-title">Frontend</p>
+        <p class="skill-list">React<br>JavaScript<br>HTML / CSS<br>TailwindCSS</p>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-title">Backend</p>
+        <p class="skill-list">Node.js<br>Python<br>C++<br>Swift</p>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-title">Tools</p>
+        <p class="skill-list">Git<br>VS Code<br>Next.js<br>XCode</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-bar">
+    <div class="contact-text">
+      <p>Let's work together</p>
+      <p>Open to design internships &amp; collaborations</p>
+    </div>
+    <a href="mailto:osakwe.megan@gmail.com" class="contact-btn">Get in touch</a>
+  </div>
+
+</div>
+</body>
+</html>
